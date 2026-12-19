@@ -83,8 +83,9 @@ def serve():
         # The VOICEVOX Docker image runs the engine via /opt/voicevox_engine/run
         engine_process = subprocess.Popen(
             ["/opt/voicevox_engine/run", "--host", "0.0.0.0", "--port", "50021"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            # Not a PIPE: nobody reads it, so after some 85 requests it was full and the engine froze.
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             env={**os.environ, "VV_HOST": "0.0.0.0"},
         )
 
