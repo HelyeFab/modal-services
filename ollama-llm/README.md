@@ -468,7 +468,7 @@ Modal pricing (as of Dec 2024):
 | CPU | $0.000018/sec per core |
 | Memory | $0.000002/sec per GB |
 
-With `min_containers=0` and `scaledown_window=600`:
+With `min_containers=0` and `scaledown_window=120`:
 - **Idle:** $0 (no running containers)
 - **Active:** ~$1.10/hr while processing requests
 - **Cold start:** ~$0.50-1.00 per cold start (30-60s GPU time after model cached)

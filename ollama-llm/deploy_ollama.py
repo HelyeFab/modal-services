@@ -77,7 +77,7 @@ def ensure_model_pulled():
     gpu="A10G",  # 24GB VRAM - required for 32B model (~$0.38/hr)
     timeout=900,  # 15 min timeout for long generations
     min_containers=0,  # Scale to zero when idle
-    scaledown_window=600,  # Keep warm for 10 min (reduces cold starts)
+    scaledown_window=120,  # 2 min: at 600 the idle time was about half the bill (news runs twice a day)
     volumes={"/root/.ollama": ollama_volume},
     secrets=[modal.Secret.from_name("moshimoshi-api-key")],
 )
